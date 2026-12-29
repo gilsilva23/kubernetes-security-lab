@@ -1,0 +1,42 @@
+# Workload identity: dedicated service account with NO permissions.
+# Pods also set automountServiceAccountToken: false, so no API token
+# is even present inside the container.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: app-workload
+  namespace: secure-app
+automountServiceAccountToken: false
+---
+# Read-only identity for humans/automation that only need visibility.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: app-reader
+  namespace: secure-app
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: app-reader
+  namespace: secure-app
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services"]
+    verbs: ["get", "list", "watch"]
+  # Deliberately absent: secrets, configmaps, delete/update/patch on anything.
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: app-reader
+  namespace: secure-app
+subjects:
+  - kind: ServiceAccount
+    name: app-reader
+    namespace: secure-app
+roleRef:
+  kind: Role
+  name: app-reader
+  apiGroup: rbac.authorization.k8s.io
