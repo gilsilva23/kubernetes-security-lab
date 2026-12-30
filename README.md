@@ -95,4 +95,4 @@ Checks that every manifest parses and that workload containers keep their harden
 
 ## Author
 
-Gil Silva — Cloud Security Engineer. Former Microsoft Cloud Security Engineer (Azure Government Cloud); cybersecurity consultant focused on Azure, Kubernetes, and FedRAMP/NIST-aligned security.
+Gil Silva — Cloud Security Engineer, Cybersecurity Consultant and Author, focused on Azure, Kubernetes, and FedRAMP/NIST-aligned security.
